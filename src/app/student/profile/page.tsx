@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import StudentGuard from "../../../components/StudentGuard";
 import { useAuth } from "../../../context/AuthContext";
-import { getPaymentsList, getSettingsConfig, Payment, IVConfig } from "../../../utils/db";
+import { getStudentsList, getPaymentsList, getSettingsConfig, Payment, IVConfig } from "../../../utils/db";
 import { useToast } from "../../../context/ToastContext";
 import {
   User,
@@ -28,6 +28,7 @@ export default function StudentProfile() {
   const { user } = useAuth();
   const { showToast } = useToast();
   const [payments, setPayments] = useState<MappedPayment[]>([]);
+  const [dbStudent, setDbStudent] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
 
   const student = user && user.userType === "student" ? user : null;
@@ -36,6 +37,12 @@ export default function StudentProfile() {
     if (!student) return;
     setLoading(true);
     try {
+      const studentsList = await getStudentsList();
+      const currentStudent = studentsList.find(s => s.id === student.id);
+      if (currentStudent) {
+        setDbStudent(currentStudent);
+      }
+
       const allPayments = await getPaymentsList();
       const config = await getSettingsConfig();
       const studentPayments = allPayments.filter(p => p.studentId === student.id);
@@ -75,9 +82,10 @@ export default function StudentProfile() {
     window.print();
   };
 
-  const paidAmount = student.paidAmount || 0;
-  const totalFee = student.totalFee || 0;
-  const pendingAmount = student.pendingAmount || 0;
+  const activeStudent = dbStudent || student;
+  const paidAmount = activeStudent.paidAmount || 0;
+  const totalFee = activeStudent.totalFee || 0;
+  const pendingAmount = activeStudent.pendingAmount || 0;
   const paidPercent = totalFee > 0 ? (paidAmount / totalFee) * 100 : 0;
   const isFullyPaid = paidAmount >= totalFee && totalFee > 0;
 
