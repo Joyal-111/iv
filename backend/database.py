@@ -234,7 +234,7 @@ def seed_db():
         ("exp_1", "IRCTC Train Bookings (Round Trip)", "Train", 145000.0, "2026-07-15", "https://drive.google.com/file/d/1A2B3C4D5E6F7G8H9I0J/view"),
         ("exp_2", "Hotel Holiday Inn Goa Advance Booking", "Hotel", 110000.0, "2026-07-20", "https://drive.google.com/file/d/1K2L3M4N5O6P7Q8R9S0T/view"),
         ("exp_3", "Luxury Tourist Bus Rental (Advance)", "Bus", 45000.0, "2026-07-22", "https://drive.google.com/file/d/1U2V3W4X5Y6Z7A8B9C0D/view"),
-        ("exp_4", "Industrial Visit Entry Permits & Coordinator Charges", "Other Expenses", 15000.0, "2026-07-25", "https://drive.google.com/file/d/1E2F3G4H5I6J7K8L9M0N/view"),
+        ("exp_4", "Industrial Visit Entry Permits & Coordinator Charges", "IV", 15000.0, "2026-07-25", "https://drive.google.com/file/d/1E2F3G4H5I6J7K8L9M0N/view"),
         ("exp_5", "Student Evening Buffet Catering (Day 1)", "Food", 25000.0, "2026-07-28", "https://drive.google.com/file/d/1Q2R3S4T5U6V7W8X9Y0Z/view")
     ]
     for exp in expenses:

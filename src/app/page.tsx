@@ -95,11 +95,11 @@ const getCategoryDetails = (cat: string) => {
       bgColor: "bg-amber-500/10 text-amber-400 border border-amber-500/20",
       iconComponent: <Utensils className="w-4 h-4" />,
     };
-  } else if (c.includes("permit") || c.includes("entry") || c.includes("ticket") || c.includes("fort")) {
+  } else if (c === "iv" || c.includes("industrial visit") || c.includes("permit") || c.includes("entry") || c.includes("ticket") || c.includes("fort")) {
     return {
-      label: "Entry & Permits",
-      textColor: "text-emerald-400",
-      bgColor: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20",
+      label: c === "iv" ? "IV" : "Entry & Permits",
+      textColor: "text-cyan-400",
+      bgColor: "bg-cyan-500/10 text-cyan-400 border border-cyan-500/20",
       iconComponent: <Ticket className="w-4 h-4" />,
     };
   } else {
@@ -305,6 +305,7 @@ export default function PublicDashboard() {
     Hotel: 0,
     Food: 0,
     Bus: 0,
+    IV: 0,
     Other: 0,
   };
 
@@ -314,6 +315,7 @@ export default function PublicDashboard() {
     else if (cat === "Hotel") expenseCategories.Hotel += e.amount;
     else if (cat === "Food") expenseCategories.Food += e.amount;
     else if (cat === "Bus") expenseCategories.Bus += e.amount;
+    else if (cat === "IV") expenseCategories.IV += e.amount;
     else expenseCategories.Other += e.amount;
   });
 
@@ -370,7 +372,7 @@ export default function PublicDashboard() {
   };
 
   const chartData = {
-    labels: ["Train", "Hotel", "Food", "Bus", "Other"],
+    labels: ["Train", "Hotel", "Food", "Bus", "IV", "Other"],
     datasets: [
       {
         label: "Expense Share",
@@ -379,6 +381,7 @@ export default function PublicDashboard() {
           expenseCategories.Hotel,
           expenseCategories.Food,
           expenseCategories.Bus,
+          expenseCategories.IV,
           expenseCategories.Other,
         ],
         backgroundColor: [
@@ -386,6 +389,7 @@ export default function PublicDashboard() {
           "rgba(79, 70, 229, 0.85)",  // Hotel - Indigo
           "rgba(16, 185, 129, 0.85)",  // Food - Emerald
           "rgba(245, 158, 11, 0.85)",  // Bus - Amber
+          "rgba(6, 182, 212, 0.85)",   // IV - Cyan
           "rgba(239, 68, 68, 0.85)",   // Other - Rose
         ],
         borderColor: [
@@ -393,6 +397,7 @@ export default function PublicDashboard() {
           "rgb(79, 70, 229)",
           "rgb(16, 185, 129)",
           "rgb(245, 158, 11)",
+          "rgb(6, 182, 212)",
           "rgb(239, 68, 68)",
         ],
         borderWidth: 1.5,
@@ -401,7 +406,7 @@ export default function PublicDashboard() {
   };
 
   const barChartData = {
-    labels: ["Train", "Hotel", "Food", "Bus", "Other"],
+    labels: ["Train", "Hotel", "Food", "Bus", "IV", "Other"],
     datasets: [
       {
         label: "Expenses (₹)",
@@ -410,6 +415,7 @@ export default function PublicDashboard() {
           expenseCategories.Hotel,
           expenseCategories.Food,
           expenseCategories.Bus,
+          expenseCategories.IV,
           expenseCategories.Other,
         ],
         backgroundColor: "rgba(59, 130, 246, 0.85)",

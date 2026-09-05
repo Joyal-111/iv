@@ -40,6 +40,7 @@ export const generateFinanceReportPDF = (
     Hotel: 0,
     Food: 0,
     Bus: 0,
+    IV: 0,
     "Other Expenses": 0,
   };
   expenses.forEach((e) => {

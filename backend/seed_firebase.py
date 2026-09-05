@@ -111,7 +111,7 @@ expenses = {
     "exp_1": {"id": "exp_1", "title": "IRCTC Train Bookings (Round Trip)", "category": "Train", "amount": 145000.0, "expenseDate": "2026-07-15", "billLink": "https://drive.google.com/file/d/1A2B3C4D5E6F7G8H9I0J/view"},
     "exp_2": {"id": "exp_2", "title": "Hotel Holiday Inn Goa Advance Booking", "category": "Hotel", "amount": 110000.0, "expenseDate": "2026-07-20", "billLink": "https://drive.google.com/file/d/1K2L3M4N5O6P7Q8R9S0T/view"},
     "exp_3": {"id": "exp_3", "title": "Luxury Tourist Bus Rental (Advance)", "category": "Bus", "amount": 45000.0, "expenseDate": "2026-07-22", "billLink": "https://drive.google.com/file/d/1U2V3W4X5Y6Z7A8B9C0D/view"},
-    "exp_4": {"id": "exp_4", "title": "Industrial Visit Entry Permits & Coordinator Charges", "category": "Other Expenses", "amount": 15000.0, "expenseDate": "2026-07-25", "billLink": "https://drive.google.com/file/d/1E2F3G4H5I6J7K8L9M0N/view"},
+    "exp_4": {"id": "exp_4", "title": "Industrial Visit Entry Permits & Coordinator Charges", "category": "IV", "amount": 15000.0, "expenseDate": "2026-07-25", "billLink": "https://drive.google.com/file/d/1E2F3G4H5I6J7K8L9M0N/view"},
     "exp_5": {"id": "exp_5", "title": "Student Evening Buffet Catering (Day 1)", "category": "Food", "amount": 25000.0, "expenseDate": "2026-07-28", "billLink": "https://drive.google.com/file/d/1Q2R3S4T5U6V7W8X9Y0Z/view"}
 }
 

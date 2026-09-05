@@ -1112,6 +1112,7 @@ export default function AdminDashboard() {
                   <option value="Hotel">Hotel</option>
                   <option value="Food">Food</option>
                   <option value="Bus">Bus</option>
+                  <option value="IV">IV</option>
                   <option value="Other">Other</option>
                 </select>
               </div>
@@ -1198,6 +1199,7 @@ export default function AdminDashboard() {
                   <option value="Hotel">Hotel</option>
                   <option value="Food">Food</option>
                   <option value="Bus">Bus</option>
+                  <option value="IV">IV</option>
                   <option value="Other">Other</option>
                 </select>
               </div>

@@ -100,7 +100,7 @@ const DEFAULT_EXPENSES = [
   },
   {
     title: "Industrial Visit Entry Permits & Coordinator Charges",
-    category: "Other",
+    category: "IV",
     amount: 15000,
     expenseDate: "2026-07-25",
     billLink: "https://drive.google.com/file/d/1E2F3G4H5I6J7K8L9M0N/view",
